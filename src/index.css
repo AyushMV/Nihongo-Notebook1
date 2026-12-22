@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Custom design tokens for Nihongo Notebook's minimalist stationery theme */
+@theme {
+  --font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
+  --color-paper: #FAF9F6;       /* Warm off-white background */
+  --color-surface: #FFFFFF;     /* Clean white cards */
+  --color-ink: #1F1F1D;         /* Soft charcoal text */
+  --color-ink-muted: #6B6A65;   /* Secondary neutral text */
+  --color-line: #E7E5E0;        /* Subtle card & divider borders */
+  --color-accent: #B9382C;      /* Subtle Japanese crimson accent */
+  --color-accent-soft: #F9EAE8; /* Soft red tint for highlights */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
