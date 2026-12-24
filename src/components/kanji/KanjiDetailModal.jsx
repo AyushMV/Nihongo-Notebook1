@@ -4,6 +4,7 @@ import { getStrokeOrderUrl } from '../../utils/kanjiStrokeOrder'
 import Modal from '../ui/Modal'
 import Badge from '../ui/Badge'
 import Button from '../ui/Button'
+import SpeakButton from '../ui/SpeakButton'
 
 const STATUS_SELECT_STYLES = {
   learning: 'border-amber-200 bg-amber-50 text-amber-800',
@@ -104,81 +105,110 @@ function KanjiDetailContent({ kanji, onEdit, onDelete, onStatusChange }) {
         </div>
       </div>
 
-      {/* Readings Breakdown */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Onyomi (音読み)
-          </p>
-          {onyomi.length === 0 ? (
-            <p className="mt-2 text-xs text-ink-muted">None saved</p>
-          ) : (
-            <ul className="mt-2 space-y-1.5">
-              {onyomi.map((r) => (
-                <li key={r.id} className="text-sm text-ink">
-                  <span className="font-jp font-medium">{r.reading}</span>
-                  {(r.hiragana || r.romaji) && (
-                    <span className="ml-2 text-xs text-ink-muted">
-                      {[r.hiragana, r.romaji].filter(Boolean).join(' • ')}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+{/* Readings Breakdown */}
+<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+  <div className="rounded-xl border border-line bg-surface p-4">
+    <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+      Onyomi (音読み)
+    </p>
+    {onyomi.length === 0 ? (
+      <p className="mt-2 text-xs text-ink-muted">None saved</p>
+    ) : (
+      <ul className="mt-2 space-y-2">
+        {onyomi.map((r) => (
+          <li
+            key={r.id}
+            className="flex items-center justify-between gap-2 text-sm text-ink"
+          >
+            <div>
+              <span className="font-jp font-medium">{r.reading}</span>
+              {(r.hiragana || r.romaji) && (
+                <span className="ml-2 text-xs text-ink-muted">
+                  {[r.hiragana, r.romaji].filter(Boolean).join(' • ')}
+                </span>
+              )}
+            </div>
+            <SpeakButton
+              text={r.hiragana || r.reading.replace(/\./g, '')}
+              size="sm"
+              label={`Pronounce ${r.reading}`}
+            />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
 
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Kunyomi (訓読み)
-          </p>
-          {kunyomi.length === 0 ? (
-            <p className="mt-2 text-xs text-ink-muted">None saved</p>
-          ) : (
-            <ul className="mt-2 space-y-1.5">
-              {kunyomi.map((r) => (
-                <li key={r.id} className="text-sm text-ink">
-                  <span className="font-jp font-medium">{r.reading}</span>
-                  {(r.hiragana || r.romaji) && (
-                    <span className="ml-2 text-xs text-ink-muted">
-                      {[r.hiragana, r.romaji].filter(Boolean).join(' • ')}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
+  <div className="rounded-xl border border-line bg-surface p-4">
+    <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+      Kunyomi (訓読み)
+    </p>
+    {kunyomi.length === 0 ? (
+      <p className="mt-2 text-xs text-ink-muted">None saved</p>
+    ) : (
+      <ul className="mt-2 space-y-2">
+        {kunyomi.map((r) => (
+          <li
+            key={r.id}
+            className="flex items-center justify-between gap-2 text-sm text-ink"
+          >
+            <div>
+              <span className="font-jp font-medium">{r.reading}</span>
+              {(r.hiragana || r.romaji) && (
+                <span className="ml-2 text-xs text-ink-muted">
+                  {[r.hiragana, r.romaji].filter(Boolean).join(' • ')}
+                </span>
+              )}
+            </div>
+            <SpeakButton
+              text={r.hiragana || r.reading.replace(/\./g, '')}
+              size="sm"
+              label={`Pronounce ${r.reading}`}
+            />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</div>
 
-      {/* Connected Vocabulary */}
-      <div>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          Connected Vocabulary ({linkedWords.length})
-        </h3>
-        {linkedWords.length === 0 ? (
-          <p className="text-xs text-ink-muted">
-            No vocabulary words linked yet. Click Edit to connect saved words.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {linkedWords.map((word) => (
-              <div
-                key={word.id}
-                className="rounded-xl border border-line bg-paper px-3.5 py-2.5"
-              >
-                <p className="font-jp text-sm font-medium text-ink">
-                  {word.japanese_word}{' '}
-                  <span className="font-normal text-ink-muted">
-                    ({word.hiragana})
-                  </span>
-                </p>
-                <p className="text-xs text-ink-muted">{word.primary_meaning}</p>
-              </div>
-            ))}
+{/* Connected Vocabulary */}
+<div>
+  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+    Connected Vocabulary ({linkedWords.length})
+  </h3>
+  {linkedWords.length === 0 ? (
+    <p className="text-xs text-ink-muted">
+      No vocabulary words linked yet. Click Edit to connect saved words.
+    </p>
+  ) : (
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {linkedWords.map((word) => (
+        <div
+          key={word.id}
+          className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3.5 py-2.5"
+        >
+          <div className="min-w-0">
+            <p className="truncate font-jp text-sm font-medium text-ink">
+              {word.japanese_word}{' '}
+              <span className="font-normal text-ink-muted">
+                ({word.hiragana})
+              </span>
+            </p>
+            <p className="truncate text-xs text-ink-muted">
+              {word.primary_meaning}
+            </p>
           </div>
-        )}
-      </div>
+          <SpeakButton
+            text={word.hiragana || word.japanese_word}
+            size="sm"
+            label={`Pronounce ${word.japanese_word}`}
+          />
+        </div>
+      ))}
+    </div>
+  )}
+</div>
 
       {/* Example Sentences & Notes */}
       {kanji.example_sentences && (

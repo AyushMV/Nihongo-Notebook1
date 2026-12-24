@@ -1,6 +1,7 @@
 import { Pencil, Trash2 } from 'lucide-react'
 import Card from '../ui/Card'
 import Badge from '../ui/Badge'
+import SpeakButton from '../ui/SpeakButton'
 
 const STATUS_SELECT_STYLES = {
   learning: 'border-amber-200 bg-amber-50 text-amber-800',
@@ -29,10 +30,10 @@ function VocabularyCard({ word, onEdit, onDelete, onStatusChange }) {
 
   return (
     <Card className="p-5">
-      {/* Top Row: Word + Badges + Actions */}
+      {/* Top Row: Word + Pronunciation + Badges + Actions */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="font-jp text-xl font-semibold text-ink">
               {word.japanese_word}
             </h2>
@@ -42,6 +43,11 @@ function VocabularyCard({ word, onEdit, onDelete, onStatusChange }) {
             {word.romaji && (
               <span className="text-xs text-ink-muted">({word.romaji})</span>
             )}
+            <SpeakButton
+              text={word.hiragana || word.japanese_word}
+              showSlow
+              label={`Pronounce ${word.japanese_word}`}
+            />
           </div>
 
           {/* English Meanings */}
@@ -70,7 +76,7 @@ function VocabularyCard({ word, onEdit, onDelete, onStatusChange }) {
         </div>
 
         {/* Right Controls: Badges, Quick Status Dropdown, Edit & Delete */}
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
           {word.jlpt_level && <Badge tone="accent">{word.jlpt_level}</Badge>}
           <Badge tone="neutral">
             {WORD_TYPE_LABELS[word.word_type] || word.word_type}
@@ -109,15 +115,22 @@ function VocabularyCard({ word, onEdit, onDelete, onStatusChange }) {
         </div>
       </div>
 
-      {/* Optional Example Sentence */}
+      {/* Optional Example Sentence with Audio */}
       {word.example_sentence && (
-        <div className="mt-3.5 rounded-xl border border-line bg-paper px-3.5 py-2.5">
-          <p className="font-jp text-sm text-ink">{word.example_sentence}</p>
-          {word.example_translation && (
-            <p className="mt-0.5 text-xs text-ink-muted">
-              {word.example_translation}
-            </p>
-          )}
+        <div className="mt-3.5 flex items-start justify-between gap-3 rounded-xl border border-line bg-paper px-3.5 py-2.5">
+          <div className="min-w-0">
+            <p className="font-jp text-sm text-ink">{word.example_sentence}</p>
+            {word.example_translation && (
+              <p className="mt-0.5 text-xs text-ink-muted">
+                {word.example_translation}
+              </p>
+            )}
+          </div>
+          <SpeakButton
+            text={word.example_sentence}
+            size="sm"
+            label="Pronounce example sentence"
+          />
         </div>
       )}
 
@@ -139,7 +152,7 @@ function VocabularyCard({ word, onEdit, onDelete, onStatusChange }) {
               {word.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md bg-paper px-2 py-0.5 text-[11px] text-ink-muted border border-line"
+                  className="rounded-md border border-line bg-paper px-2 py-0.5 text-[11px] text-ink-muted"
                 >
                   #{tag}
                 </span>

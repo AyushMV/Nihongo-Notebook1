@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Eye, RotateCcw } from 'lucide-react'
+import { stopSpeaking } from '../../utils/speech'
 import Modal from '../ui/Modal'
 import Badge from '../ui/Badge'
 import Button from '../ui/Button'
+import SpeakButton from '../ui/SpeakButton'
 
 function FlashcardDeck({ cards, onStatusChange, onStudied }) {
   const [index, setIndex] = useState(0)
@@ -17,6 +19,7 @@ function FlashcardDeck({ cards, onStatusChange, onStudied }) {
   const kunyomi = (current.kanji_readings || []).filter(
     (r) => r.reading_type === 'kunyomi'
   )
+  const hasReadings = onyomi.length > 0 || kunyomi.length > 0
 
   function handleReveal() {
     setRevealed(true)
@@ -24,6 +27,7 @@ function FlashcardDeck({ cards, onStatusChange, onStudied }) {
   }
 
   function goTo(nextIndex) {
+    stopSpeaking()
     setIndex(nextIndex)
     setRevealed(false)
   }
@@ -74,24 +78,40 @@ function FlashcardDeck({ cards, onStatusChange, onStudied }) {
               </p>
             )}
 
-            <div className="flex flex-wrap justify-center gap-4 pt-1 text-xs text-ink-muted">
-              {onyomi.length > 0 && (
-                <span>
-                  <strong className="text-ink">On:</strong>{' '}
-                  <span className="font-jp">
-                    {onyomi.map((r) => r.reading).join('、')}
+            {hasReadings ? (
+              <div className="flex flex-wrap justify-center gap-3 pt-1 text-xs text-ink-muted">
+                {onyomi.map((r) => (
+                  <span key={r.id} className="inline-flex items-center gap-1.5">
+                    <strong className="text-ink">On:</strong>
+                    <span className="font-jp">{r.reading}</span>
+                    <SpeakButton
+                      text={r.hiragana || r.reading.replace(/\./g, '')}
+                      size="sm"
+                      label={`Pronounce ${r.reading}`}
+                    />
                   </span>
-                </span>
-              )}
-              {kunyomi.length > 0 && (
-                <span>
-                  <strong className="text-ink">Kun:</strong>{' '}
-                  <span className="font-jp">
-                    {kunyomi.map((r) => r.reading).join('、')}
+                ))}
+                {kunyomi.map((r) => (
+                  <span key={r.id} className="inline-flex items-center gap-1.5">
+                    <strong className="text-ink">Kun:</strong>
+                    <span className="font-jp">{r.reading}</span>
+                    <SpeakButton
+                      text={r.hiragana || r.reading.replace(/\./g, '')}
+                      size="sm"
+                      label={`Pronounce ${r.reading}`}
+                    />
                   </span>
-                </span>
-              )}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex justify-center pt-1">
+                <SpeakButton
+                  text={current.character}
+                  size="sm"
+                  label={`Pronounce ${current.character}`}
+                />
+              </div>
+            )}
 
             {current.notes && (
               <p className="pt-1 text-xs italic text-ink-muted">
@@ -178,10 +198,15 @@ function KanjiFlashcardModal({
   onStatusChange,
   onStudied,
 }) {
+  function handleClose() {
+    stopSpeaking()
+    onClose()
+  }
+
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={handleClose}
       title="Kanji Flashcards"
       subtitle="Practice recalling meanings and Onyomi/Kunyomi readings."
     >

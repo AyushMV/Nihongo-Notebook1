@@ -22,6 +22,7 @@ import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
 import EmptyState from '../components/ui/EmptyState'
 import GrammarFormModal from '../components/grammar/GrammarFormModal'
+import SpeakButton from '../components/ui/SpeakButton'
 
 const STATUS_SELECT_STYLES = {
   learning: 'border-amber-200 bg-amber-50 text-amber-800',
@@ -40,11 +41,20 @@ function ExampleGroup({ title, items }) {
       <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
         {title}
       </p>
-      <ul className="mt-1.5 space-y-1.5">
+      <ul className="mt-1.5 space-y-2">
         {items.map((ex, idx) => (
-          <li key={idx}>
-            {ex.jp && <p className="font-jp text-sm text-ink">{ex.jp}</p>}
-            {ex.en && <p className="text-xs text-ink-muted">{ex.en}</p>}
+          <li key={idx} className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              {ex.jp && <p className="font-jp text-sm text-ink">{ex.jp}</p>}
+              {ex.en && <p className="text-xs text-ink-muted">{ex.en}</p>}
+            </div>
+            {ex.jp && (
+              <SpeakButton
+                text={ex.jp}
+                size="sm"
+                label="Pronounce grammar example"
+              />
+            )}
           </li>
         ))}
       </ul>

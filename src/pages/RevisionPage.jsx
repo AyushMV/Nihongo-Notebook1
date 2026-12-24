@@ -16,6 +16,7 @@ import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
 import EmptyState from '../components/ui/EmptyState'
+import SpeakButton from '../components/ui/SpeakButton'
 
 const MODULE_TABS = [
   { key: 'all', label: 'All Due' },
@@ -105,10 +106,17 @@ function FlashcardAnswer({ card }) {
   if (item_type === 'vocabulary') {
     return (
       <div className="space-y-2 text-center">
-        <p className="font-jp text-lg text-ink-muted">
-          {data.hiragana}
-          {data.romaji ? ` (${data.romaji})` : ''}
-        </p>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <p className="font-jp text-lg text-ink-muted">
+            {data.hiragana}
+            {data.romaji ? ` (${data.romaji})` : ''}
+          </p>
+          <SpeakButton
+            text={data.hiragana || data.japanese_word}
+            showSlow
+            size="sm"
+          />
+        </div>
         <p className="text-lg font-semibold text-ink">
           {data.primary_meaning}
           {data.vocabulary_meanings?.length > 0 && (
@@ -119,16 +127,23 @@ function FlashcardAnswer({ card }) {
           )}
         </p>
         {data.marathi_meaning && (
-          <p className="text-xs text-ink-muted">Marathi: {data.marathi_meaning}</p>
+          <p className="text-xs text-ink-muted">
+            Marathi: {data.marathi_meaning}
+          </p>
         )}
         {data.example_sentence && (
-          <div className="mx-auto mt-3 max-w-lg rounded-xl border border-line bg-surface px-4 py-2.5 text-left">
-            <p className="font-jp text-sm text-ink">{data.example_sentence}</p>
-            {data.example_translation && (
-              <p className="mt-0.5 text-xs text-ink-muted">
-                {data.example_translation}
+          <div className="mx-auto mt-3 flex max-w-lg items-start justify-between gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-left">
+            <div>
+              <p className="font-jp text-sm text-ink">
+                {data.example_sentence}
               </p>
-            )}
+              {data.example_translation && (
+                <p className="mt-0.5 text-xs text-ink-muted">
+                  {data.example_translation}
+                </p>
+              )}
+            </div>
+            <SpeakButton text={data.example_sentence} size="sm" />
           </div>
         )}
       </div>
@@ -145,29 +160,35 @@ function FlashcardAnswer({ card }) {
 
     return (
       <div className="space-y-2 text-center">
-        <p className="text-lg font-semibold text-ink">{data.primary_meaning}</p>
+        <p className="text-lg font-semibold text-ink">
+          {data.primary_meaning}
+        </p>
         {data.kanji_meanings?.length > 0 && (
           <p className="text-xs text-ink-muted">
             {data.kanji_meanings.map((m) => m.meaning).join(' • ')}
           </p>
         )}
-        <div className="flex flex-wrap justify-center gap-4 pt-1 text-xs text-ink-muted">
-          {onyomi.length > 0 && (
-            <span>
-              <strong className="text-ink">On:</strong>{' '}
-              <span className="font-jp">
-                {onyomi.map((r) => r.reading).join('、')}
-              </span>
+        <div className="flex flex-wrap justify-center gap-3 pt-1 text-xs text-ink-muted">
+          {onyomi.map((r) => (
+            <span key={r.id} className="inline-flex items-center gap-1.5">
+              <strong className="text-ink">On:</strong>
+              <span className="font-jp">{r.reading}</span>
+              <SpeakButton
+                text={r.hiragana || r.reading.replace(/\./g, '')}
+                size="sm"
+              />
             </span>
-          )}
-          {kunyomi.length > 0 && (
-            <span>
-              <strong className="text-ink">Kun:</strong>{' '}
-              <span className="font-jp">
-                {kunyomi.map((r) => r.reading).join('、')}
-              </span>
+          ))}
+          {kunyomi.map((r) => (
+            <span key={r.id} className="inline-flex items-center gap-1.5">
+              <strong className="text-ink">Kun:</strong>
+              <span className="font-jp">{r.reading}</span>
+              <SpeakButton
+                text={r.hiragana || r.reading.replace(/\./g, '')}
+                size="sm"
+              />
             </span>
-          )}
+          ))}
         </div>
         {data.notes && (
           <p className="pt-1 text-xs italic text-ink-muted">{data.notes}</p>
@@ -179,6 +200,9 @@ function FlashcardAnswer({ card }) {
   if (item_type === 'sentence') {
     return (
       <div className="space-y-2 text-center">
+        <div className="flex justify-center">
+          <SpeakButton text={data.japanese_sentence} showSlow size="sm" />
+        </div>
         {data.hiragana && (
           <p className="font-jp text-sm text-ink-muted">{data.hiragana}</p>
         )}
@@ -218,11 +242,14 @@ function FlashcardAnswer({ card }) {
         </p>
       )}
       {firstPositive?.jp && (
-        <div className="mx-auto mt-2 max-w-lg rounded-xl border border-line bg-surface px-4 py-2 text-left">
-          <p className="font-jp text-sm text-ink">{firstPositive.jp}</p>
-          {firstPositive.en && (
-            <p className="text-xs text-ink-muted">{firstPositive.en}</p>
-          )}
+        <div className="mx-auto mt-2 flex max-w-lg items-start justify-between gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-left">
+          <div>
+            <p className="font-jp text-sm text-ink">{firstPositive.jp}</p>
+            {firstPositive.en && (
+              <p className="text-xs text-ink-muted">{firstPositive.en}</p>
+            )}
+          </div>
+          <SpeakButton text={firstPositive.jp} size="sm" />
         </div>
       )}
     </div>

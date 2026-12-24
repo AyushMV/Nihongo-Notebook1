@@ -24,6 +24,7 @@ import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
 import EmptyState from '../components/ui/EmptyState'
 import SentenceFormModal from '../components/sentences/SentenceFormModal'
+import SpeakButton from '../components/ui/SpeakButton'
 
 const STATUS_SELECT_STYLES = {
   learning: 'border-amber-200 bg-amber-50 text-amber-800',
@@ -319,9 +320,16 @@ function SentencesPage() {
                 {/* Top Row: Sentence + Controls */}
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 space-y-1">
-                    <p className="font-jp text-lg font-semibold text-ink">
-                      {item.japanese_sentence}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <p className="font-jp text-lg font-semibold text-ink">
+                        {item.japanese_sentence}
+                      </p>
+                      <SpeakButton
+                        text={item.japanese_sentence}
+                        showSlow
+                        label="Pronounce sentence"
+                      />
+                    </div>
                     {item.hiragana && (
                       <p className="font-jp text-sm text-ink-muted">
                         {item.hiragana}
